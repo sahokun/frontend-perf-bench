@@ -1,0 +1,36 @@
+{
+  "name": "frontend-perf-bench",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.9",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "npm run build:app && npm run build:storybook",
+    "build:app": "NEXT_TELEMETRY_DISABLED=1 next build",
+    "build:storybook": "STORYBOOK_DISABLE_TELEMETRY=true storybook build --quiet --disable-telemetry",
+    "lint": "eslint .",
+    "storybook": "STORYBOOK_DISABLE_TELEMETRY=true storybook dev --port 6006 --no-open --disable-telemetry",
+    "bench": "bash scripts/benchmark.sh"
+  },
+  "dependencies": {
+    "@tanstack/react-table": "8.21.3",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "10.6.10",
+    "@storybook/addon-docs": "10.6.10",
+    "@storybook/react-vite": "10.6.10",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "storybook": "10.6.10",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  }
+}
